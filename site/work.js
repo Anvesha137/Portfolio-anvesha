@@ -143,15 +143,12 @@ plan(); addEventListener('resize', plan);
 const rows = (els, used, box) => { const n = cols(box), p = through(els, used, i => Math.floor(i / n) % 2 ? -1 : 1); return p; };
 shapes.know = () => { const p = rows(nodeEls, i => nodeUse[i], $('nodes')); return path(p, 14); };
 
-// ---------- Seven more: drawings made with one line ----------
-const ring = (cx, cy, r, a, b, n = 26) => Array.from({ length: n + 1 }, (_, i) => { const t = (a + (b - a) * i / n) * 6.2832; return [cx + Math.cos(t) * r, cy + Math.sin(t) * r, i]; });
+// ---------- Four more: drawings made with one line ----------
 const ONE = {
   clipmerge: Array.from({ length: 240 }, (_, i) => { const x = i / 239; return [x * 124 - 12, 50 + Math.sin(x * 88) * 36 * (Math.exp(-(((x - .3) / .13) ** 2)) + Math.exp(-(((x - .68) / .15) ** 2)))]; }),
   focuspin: [[50, 4], [50, 16], [84, 16], [84, 70], [70, 86], [16, 86], [16, 16], [48, 16], [32, 50], [46, 64], [70, 34]],
   proofpage: [[50, 100], [50, 62], [22, 40], [22, 10], [12, 22], [22, 10], [32, 22], [22, 10], [22, 38], [50, 58], [78, 38], [78, 10], [68, 22], [78, 10], [88, 22]],
-  soulscript: [[50, 82], [50, 26], [34, 16], [6, 18], [6, 74], [34, 72], [50, 84], [66, 72], [94, 74], [94, 18], [66, 16], [52, 26], [60, 40], [84, 36]],
-  wedding: [[-20, 96], [20, 84], ...ring(36, 58, 25, .3, 1.85), ...ring(64, 58, 25, .65, 1.75), [64, 33], [54, 20], [60, 10], [68, 10], [74, 20], [64, 32]],
-  updown: [[30, 92], [30, 12], [12, 32], [30, 12], [48, 32], [30, 13], [31, 60], [50, 72], [70, 50], [70, 12], [70, 90], [52, 70], [70, 90], [88, 70]] };
+  soulscript: [[50, 82], [50, 26], [34, 16], [6, 18], [6, 74], [34, 72], [50, 84], [66, 72], [94, 74], [94, 18], [66, 16], [52, 26], [60, 40], [84, 36]] };
 let more = 'clipmerge';
 $('list').innerHTML = MORE.map(([k, d]) => { const c = CASES[k]; return `<div><button aria-expanded="false" aria-controls="m-${k}" data-k="${k}">${c.title}<span>${d}</span></button><div class="txt" id="m-${k}" hidden><p>${esc(c.lead)}</p><p>${esc(k === 'soulscript' ? 'It also notices patterns, like being tired every Monday afternoon.' : c.more[0][1][0])}</p><p>Built with ${esc(c.stack)}</p><p class="btns">${c.links.map(([t, u]) => `<a class="btn" href="${u}">${t}</a>`).join('')}</p></div></div>`; }).join('');
 const homeMore = () => { const s = $('s-more'), to = small() ? $('m-' + more) : document.querySelector('.lines'); if (s.parentNode !== to) small() ? to.prepend(s) : to.append(s); }; addEventListener('resize', homeMore);

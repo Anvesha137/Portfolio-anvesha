@@ -43,25 +43,17 @@ window.CASES = {
     steps: [['Write it messy', '“Why am I like this?” counts as an entry.'], ['It works out what you need', 'Sometimes you’re venting, and sometimes you want advice.'], ['Old wisdom, plain words', 'It draws on texts such as the Bhagavad Gita and the Bible, and explains them like a friend would.'], ['It notices patterns', 'Like being tired every Monday afternoon.']],
     more: [['Ideas for later', ['Voice journaling', 'Gentle alerts about patterns', 'Anonymous wisdom shared by other people', 'An anti-productivity mode that offers a poem']]],
     stack: 'React, TypeScript, Vite, Tailwind CSS.', links: [['Read the code', GH + 'SoulScript']] },
-  wedding: { title: 'The Wedding Edit', lead: 'Twenty-two animated wedding websites, each a full invitation rather than a card.',
-    steps: [['Tap to open', 'Ganesh ji and the couple’s names come first, with original music.'], ['Reveal the date', 'A live countdown and a date you uncover yourself.'], ['Meet everyone', 'Family blessings, the couple and their story in four parts.'], ['Find the events', 'Mehendi, Haldi, Sangeet, Pheras and Reception, each with venue, dress code, map and calendar file.'], ['Reply', 'RSVP with guest count and events. The demo saves replies in the browser.']],
-    more: [['Worth knowing', ['Every theme has its own opening, colours and card entrance.', 'Motion can be paused, and it respects reduced-motion settings.', 'The Royal Scroll theme has elephants, a lakeside mandap and an unfurling family scroll.', 'A 23rd design, Royal Indian Wedding, has since joined the gallery.']]],
-    stack: 'JavaScript and Vite.', links: [['Read the code', GH + 'wedding_invites']] },
-  updown: { title: 'Up-Down', lead: 'A small one: a React counter where each number arrives in a new colour.',
-    steps: [['Up', 'Adds one.'], ['Down', 'Takes one away. At zero it stops and tells you so.'], ['Colour', 'Every count gets a new random background.']],
-    more: [['Why it’s here', ['It’s a neat little lesson in state and guard conditions. Everybody starts by counting something.']]],
-    stack: 'React with useState, and CSS Flexbox.', links: [['Read the code', GH + 'up-down']] },
 };
 
-// Six side projects, in list order: [case key, short description]
+// Four side projects, in list order: [case key, short description]
 window.MORE = [
   ['clipmerge', 'Joins audio in the browser'], ['focuspin', 'Keeps three tasks in sight'], ['proofpage', 'A portfolio that adapts'],
-  ['soulscript', 'A journal that listens'], ['wedding', '22 animated wedding sites'], ['updown', 'A first counter in React'],
+  ['soulscript', 'A journal that listens'],
 ];
 // Projects on the skills board, in reading order
-window.BOARD = [['quickrevert', 'QuickRevert'], ['nway', 'Nway ERP'], ['battery', 'BatteryLife'], ['fashion', 'Fashion'], ['knowval', 'KnowVal'], ['traffic', 'Traffic AI'], ['clipmerge', 'ClipMerge'], ['focuspin', 'FocusPin'], ['proofpage', 'ProofPage'], ['soulscript', 'SoulScript'], ['wedding', 'Wedding Edit'], ['updown', 'Up-Down']];
+window.BOARD = [['quickrevert', 'QuickRevert'], ['nway', 'Nway ERP'], ['battery', 'BatteryLife'], ['fashion', 'Fashion'], ['knowval', 'KnowVal'], ['traffic', 'Traffic AI'], ['clipmerge', 'ClipMerge'], ['focuspin', 'FocusPin'], ['proofpage', 'ProofPage'], ['soulscript', 'SoulScript']];
 window.SKILLS = {
   'Machine learning': { 'Scikit-learn': 'nway battery fashion', 'Regression models': 'nway battery', 'Feature engineering': 'nway battery', 'Computer vision': 'fashion traffic', 'TensorFlow': 'fashion', 'LLMs': 'knowval' },
   'Backend and automation': { 'Python': 'nway battery fashion traffic clipmerge focuspin', 'FastAPI': 'battery traffic clipmerge', 'n8n': 'nway', 'Webhooks and APIs': 'quickrevert nway', 'PostgreSQL': 'knowval proofpage' },
-  'Front end': { 'React and Next.js': 'knowval clipmerge proofpage soulscript updown', 'TypeScript': 'knowval clipmerge soulscript', 'JavaScript': 'nway proofpage wedding updown', 'Streamlit': 'battery fashion' },
+  'Front end': { 'React and Next.js': 'knowval clipmerge proofpage soulscript', 'TypeScript': 'knowval clipmerge soulscript', 'JavaScript': 'nway proofpage', 'Streamlit': 'battery fashion' },
 };

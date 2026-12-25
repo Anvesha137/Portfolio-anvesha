@@ -63,7 +63,6 @@ AI/ML engineer with hands-on experience building production systems across machi
 - **[FocusPin](https://github.com/Anvesha137/FocusPin-)** — Always-on-top Windows desktop task tracker built with Python and PySide6.
 - **[ProofPage](https://proof-page-one.vercel.app/)** ([Code](https://github.com/Anvesha137/ProofPage)) — Adaptive portfolio builder with visitor-driven paths built with React, Vite, Neon PostgreSQL, and Vercel Functions.
 - **[SoulScript](https://github.com/Anvesha137/SoulScript)** — Reflective journaling web app built with React, TypeScript, Vite, and Tailwind CSS.
-- **[The Wedding Edit](https://github.com/Anvesha137/wedding_invites)** — Collection of 23 animated wedding invitation web themes built with JavaScript and Vite.
 
 ---
 
