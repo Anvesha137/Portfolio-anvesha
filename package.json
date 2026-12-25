@@ -1,0 +1,12 @@
+{
+  "name": "anvesha-portfolio",
+  "version": "9.0.0",
+  "private": true,
+  "description": "Interactive portfolio of Anvesha Rohatgi. Plain HTML, CSS and JavaScript, with no build step.",
+  "scripts": {
+    "start": "npx --yes serve site",
+    "test": "node tests/clothes.js && node tests/play.js 1366 768 && node tests/opening.js 1366 768 && node tests/draw.js 1366 768 test",
+    "screenshots": "node tests/screenshots.js 1366 768 desktop top quickrevert traffic nway battery fashion knowval skills background contact"
+  },
+  "devDependencies": { "puppeteer-core": "^24.0.0" }
+}

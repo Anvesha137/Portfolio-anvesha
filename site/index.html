@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Anvesha Rohatgi</title>
+  <meta name="claude:search"
+    content="Interactive portfolio of Anvesha Rohatgi, an AI/ML engineer in Indore. Realistic 3D scenes let visitors live each project: comment on a phone and get the DM, count traffic against a machine, run a building site, drive an electric car, draw clothes in a boutique and try a class. One red thread links them; it starts tangled and straightens as you scroll. Includes skills, experience, certificates and a plain resume.">
+  <meta name="description"
+    content="Anvesha Rohatgi, AI/ML engineer in Indore, India. Projects you can operate, not just read about.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324102b'/%3E%3Cpath d='M3 21c8 0 5-12 11-12s1 14 7 14 2-9 8-9' fill='none' stroke='%23f0341a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Rethink+Sans:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <a class="skip" href="#work">Skip to the work</a>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <header>
+    <a href="#top" class="me">Anvesha Rohatgi</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#background">Background</a><a
+        href="#contact">Contact</a></nav>
+    <button id="snd" aria-label="Sound" title="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" width="20"
+        height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" />
+        <path class="wv" d="M17 9c1.6 1.8 1.6 4.2 0 6M19.7 6.5c3 3.2 3 7.8 0 11" />
+        <path class="mx" d="M17 9.5l5 5M22 9.5l-5 5" />
+      </svg></button><button id="resume-open">Resume</button>
+  </header>
+
+  <main>
+    <section id="top" class="hero lilac" data-t="hero">
+      <div class="in">
+        <div class="say">
+          <h1>Anvesha Rohatgi untangles slow work</h1>
+          <p>AI/ML engineer in Indore, India. I take a process full of waiting, copying and guessing, and turn it into
+            software that runs in a straight line.</p>
+          <p class="btns"><a class="btn main" href="#quickrevert">See the work</a></p>
+        </div>
+        <div class="stage" id="s-hero">
+          <div id="ends"></div>
+          <p class="tip" id="herotip">Scroll to untangle it</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickrevert" class="plum" data-t="qr">
+      <div class="in proj" id="work">
+        <div class="copy">
+          <h2>QuickRevert</h2>
+          <p class="big">Instagram replies went from hours to under 5 seconds</p>
+          <p>You’re scrolling, and you want those earrings. Leave a comment on the phone and see what comes back. I
+            architected the backend and the workflow engine that does this.</p>
+          <div class="ctl" role="group" aria-label="Ready-made comments"><button data-c="price?">price?</button><button
+              data-c="kitne ka hai">kitne ka hai</button><button data-c="so pretty">so pretty</button></div>
+          <h3>Now run the shop</h3>
+          <div class="ctl seg" role="group" aria-label="Who replies"><button id="q-auto" aria-pressed="true">QuickRevert
+              replies</button><button id="q-hand" aria-pressed="false">Reply by hand</button></div>
+          <label class="sw"><input type="checkbox" id="safe" checked><span></span><b id="safet">My safeguards are
+              on</b></label>
+          <p class="btns"><button id="viral" class="hot">Go viral</button></p>
+        </div>
+        <div class="stage" id="s-qr">
+          <div class="phone" id="phone">
+            <div class="scr">
+              <div class="stat"><b id="clock">9:41</b><i></i><span>5G</span></div>
+              <div class="reel">
+                <div class="pic" id="pic"><span class="shop"><i></i>moti.studio</span><span class="likes"
+                    id="likes">1,204 likes</span></div>
+                <p class="cap"><b>moti.studio</b> Pearl jhumkas are back. Comment PRICE and I’ll send you the link.</p>
+                <ul id="cms">
+                  <li><b>riya.k</b> these are gorgeous</li>
+                  <li><b>neha_d</b> need these for a wedding</li>
+                </ul>
+                <form id="cform"><label class="vh" for="cin">Add a comment</label><input id="cin" maxlength="60"
+                    autocomplete="off" placeholder="Add a comment"><button>Post</button></form>
+              </div>
+              <div class="dm" id="dm" hidden>
+                <div class="dmh"><button id="dmx">Back</button><b>moti.studio</b></div>
+                <div id="dml"></div>
+              </div>
+              <button class="note" id="note" hidden><i></i><span><b>moti.studio</b><span
+                    id="notet"></span></span></button>
+            </div>
+          </div>
+          <div id="hearts" aria-hidden="true"></div>
+          <ol id="stations">
+            <li><b>Received</b><i>Meta webhook</i></li>
+            <li><b>New?</b><i>Seen before, or not</i></li>
+            <li><b>Matched</b><i>Keyword to reply</i></li>
+            <li><b>Sent</b><i>Instagram DM</i></li>
+          </ol>
+          <div id="beads" aria-hidden="true"></div>
+          <div class="qside">
+            <p id="q-say" role="status">Post a comment to start.</p>
+            <dl id="tally">
+              <div>
+                <dt>Comments</dt>
+                <dd id="q-in">0</dd>
+              </div>
+              <div>
+                <dt>DMs sent</dt>
+                <dd id="q-ok">0</dd>
+              </div>
+              <div>
+                <dt>Sent twice</dt>
+                <dd id="q-dup">0</dd>
+              </div>
+              <div>
+                <dt>Left waiting</dt>
+                <dd id="q-lost">0</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <div class="how" data-case="quickrevert">
+          <p>The shop, the comments and the counts are a simulation. The steps are the ones the real backend runs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="traffic" class="white ws" data-t="traf">
+      <div class="scene">
+        <div class="card">
+          <h2>Traffic AI</h2>
+          <p class="big">People used to count junctions by hand. Try it.</p>
+          <p>Survey teams watch hours of CCTV and tally every vehicle. You get 20 seconds. Tap each time something
+            crosses the red line, then compare your count with the machine’s.</p>
+          <label class="sw"><input type="checkbox" id="t-ai"><span></span><b>Show what the AI sees</b></label>
+          <p class="btns"><button id="t-honk">Honk</button></p>
+        </div>
+        <div class="view stage">
+          <div class="world" id="w-traffic"></div>
+          <div id="t-boxes" aria-hidden="true"></div>
+          <div class="hud">
+            <p class="cam"><i></i>Camera 2, <span id="t-clock"></span></p>
+            <div class="act">
+              <p id="t-say" role="status"></p><button id="t-go" class="hot">Count for 20 seconds</button>
+            </div>
+            <div class="sheet" id="t-sheet" hidden>
+              <h3 id="t-verdict"></h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Vehicle</th>
+                    <th>Crossed</th>
+                  </tr>
+                </thead>
+                <tbody id="t-rows"></tbody>
+              </table>
+              <p class="tip">Here the scene reports its own crossings. The real pipeline finds them with YOLOv8 and
+                ByteTrack, then fills the Excel sheet.</p><button id="t-again">Try again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="in how" data-case="traffic"></div>
+    </section>
+
+    <section id="nway" class="deep ws right" data-t="nway">
+      <div class="scene">
+        <div class="card">
+          <h2>Nway demand forecasting</h2>
+          <p class="big">See the next 7 days of demand before the cement runs out</p>
+          <p>You’re the site manager for 40 days. The supplier takes 5 days to deliver, work speeds up without warning,
+            and cement left in the rain is ruined. Keep the crane moving.</p>
+          <p>Then let the forecast do it. As an intern at Nway Technologies, I built the pipeline that forecasts
+            material demand for their construction ERP.</p>
+        </div>
+        <div class="view stage">
+          <div class="world" id="w-nway"></div>
+          <div class="hud">
+            <div class="chart">
+              <p>Cement in stock</p>
+              <div id="n-chart"></div>
+            </div>
+            <dl class="read">
+              <div>
+                <dt>Day</dt>
+                <dd id="n-day">0</dd>
+              </div>
+              <div>
+                <dt>Bags</dt>
+                <dd id="n-bags">60</dd>
+              </div>
+              <div>
+                <dt>Floors</dt>
+                <dd id="n-fl">0</dd>
+              </div>
+              <div>
+                <dt>Days lost</dt>
+                <dd id="n-lost">0</dd>
+              </div>
+            </dl>
+            <div class="act">
+              <p id="n-say" role="status">Two people, one job. You go first.</p><button id="n-go" class="hot">Run the
+                site</button><button id="n-order" class="hot" hidden>Order 80 bags</button><button id="n-fore">Let the
+                forecast run it</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="in how" data-case="nway">
+        <p>This site is a small simulation with made-up demand and a moving-average forecast. The project itself
+          compared Linear Regression with a tuned Decision Tree.</p>
+      </div>
+    </section>
+
+    <section id="battery" class="lilac ws" data-t="bat">
+      <div class="scene">
+        <div class="card">
+          <h2>BatteryLife Predictor</h2>
+          <p class="big">18% less error than the baseline</p>
+          <p>This car’s battery has done 150 charges. Heat and fast charging wear it out, and it won’t tell you when
+            it’s finished. Drive it however you like. The prediction updates as you go.</p>
+          <label class="sw"><input type="checkbox" id="b-xray"><span></span><b>See the battery inside</b></label>
+          <label class="sw"><input type="checkbox" id="b-fast"><span></span><b>Fast charging only</b></label>
+        </div>
+        <div class="view stage">
+          <div class="world" id="w-battery"></div>
+          <div class="hud">
+            <div class="chart">
+              <p>Predicted battery life, in charges</p>
+              <div id="b-chart"></div>
+            </div>
+            <dl class="read">
+              <div>
+                <dt>Speed</dt>
+                <dd><span id="b-spd">30</span><small> km/h</small></dd>
+              </div>
+              <div>
+                <dt>Pack</dt>
+                <dd><span id="b-hot">28</span><small> °C</small></dd>
+              </div>
+              <div>
+                <dt>Health</dt>
+                <dd><span id="b-hp">92</span><small>%</small></dd>
+              </div>
+              <div>
+                <dt>Charges left</dt>
+                <dd id="b-left">0</dd>
+              </div>
+            </dl>
+            <div class="act">
+              <p id="b-say" role="status">Driving gently.</p><button id="b-go" class="hot">Hold to
+                accelerate</button><button id="b-new" hidden>Fit a new battery</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="in how" data-case="battery">
+        <p>Time is sped up, and the wear rules here are simplified. This page fits a trend to the car’s own history. The
+          18% is from the real project, which compared Random Forest, XGBoost and Linear Regression.</p>
+      </div>
+    </section>
+
+    <section id="fashion" class="white ws bout" data-t="fash">
+      <div class="in head">
+        <div>
+          <h2>Fashion Recommendation</h2>
+          <p class="big">Five lookalikes in under 3 seconds</p>
+        </div>
+        <div>
+          <p>Walk into the boutique and draw any piece of clothing in one line. The page works out what it is and brings
+            out five of them. Not in the mood to draw? Pick one.</p>
+          <div class="ctl" role="group" aria-label="Kinds of clothes" id="types"></div>
+          <p class="tip">Make them all from</p>
+          <div class="ctl" role="group" aria-label="Fabric" id="fabs"><button data-b="">Their own fabric</button><button
+              data-b="block">Block print</button><button data-b="denim">Denim</button><button
+              data-b="silk">Silk</button><button data-b="linen">Linen</button></div>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="view" id="s-fash">
+          <div class="world" id="w-fashion"></div>
+          <div id="pad" class="stage" role="img" aria-label="Drawing area">
+            <p id="padtip">Draw here</p>
+          </div>
+          <div id="saw" role="status"><b></b><span id="orelse"></span></div>
+          <ol id="match" aria-live="polite"></ol>
+        </div>
+      </div>
+      <div class="in how" data-case="fashion">
+        <p>This version compares your outline with a wardrobe of 80 designs in 16 types. The real one compares what
+          ResNet50 sees in a photo.</p>
+      </div>
+    </section>
+
+    <section id="knowval" class="plum" data-t="know">
+      <div class="in proj">
+        <div class="copy">
+          <h2>KnowVal</h2>
+          <p class="big">Course planning cut by an estimated 90%</p>
+          <p>Give KnowVal a topic and a level, and Gemini drafts the whole course. Pick a goal, tap anything on the
+            board you already know, then try a minute of the class.</p>
+          <div class="ctl" role="group" aria-label="Goal" id="goals"></div>
+          <p class="num"><b id="k-n"></b> <span id="k-say" role="status"></span></p>
+        </div>
+        <div class="board">
+          <div class="stage" id="s-know">
+            <div id="nodes"></div>
+          </div>
+          <div class="lesson"><canvas id="game" aria-hidden="true"></canvas>
+            <p id="g-say" role="status"></p>
+            <div id="g-btn" class="ctl"></div>
+          </div>
+        </div>
+        <div class="how" data-case="knowval">
+          <p>The lessons, hours and mini class here are a small sample I wrote. The real app asks Gemini.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="more" class="white" data-t="more">
+      <div class="in">
+        <h2>Six more, one line each</h2>
+        <p class="lede">Side projects, mostly built because something took too many clicks.</p>
+        <div class="lines">
+          <div id="list"></div>
+          <div class="stage" id="s-more"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="deep" data-t="skill">
+      <div class="in">
+        <h2>Pick a skill, see where I’ve used it</h2>
+        <div class="weave">
+          <div>
+            <div id="skillset"></div>
+            <p class="also"><b>Also in my toolkit</b>PyTorch, SQL, C++, MySQL, MongoDB, Microsoft Azure, RAG, agentic
+              AI, Git and GitHub.</p>
+          </div>
+          <div class="stage" id="s-skill">
+            <div id="pegs"></div>
+            <p class="num" role="status"><span id="sk-say"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="background" class="lilac" data-t="back">
+      <div class="in bg">
+        <div class="who"><img src="img/anvesha.webp" width="630" height="840"
+            alt="Illustrated character of Anvesha with wavy black hair, pearl earrings and a black hoodie"></div>
+        <div>
+          <h2>Background</h2>
+          <p class="lede">I like owning a thing end to end, from the first experiment to the version people use, and
+            explaining it to people who don’t write code.</p>
+          <ol id="time">
+            <li><i></i><b>B.Tech, Computer Science (AI/ML)</b><span>Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV),
+                Indore. June 2026, CGPA 8.7</span></li>
+            <li><i></i><b>AI Automation Intern, Nway Technologies Pvt. Ltd.</b><span>Indore, February to May 2026.
+                Demand forecasting pipeline, n8n and Python automation, validation checks and handover
+                documentation.</span></li>
+            <li><i></i><b>QuickRevert</b><span>February 2026 - Present. Architected the backend and continue to build it
+                out, presenting to non-technical stakeholders to drive feature approvals and shape the product’s
+                direction.</span></li>
+            <li><i></i><b>Microsoft Certified: Azure Data Scientist Associate</b><span>Microsoft, 2025. <a
+                  href="https://learn.microsoft.com/api/credentials/share/en-us/Anvesha-4410/79700BA14F80F07E?sharingId=920428BADFEE2539">Verify
+                  the certificate</a></span></li>
+            <li><i></i><b>Machine Learning Foundation</b><span>Infosys Springboard, 2025</span></li>
+            <li><i></i><b>Microsoft Certified: Azure AI Fundamentals</b><span>Microsoft, 2024. <a
+                  href="https://learn.microsoft.com/api/credentials/share/en-us/Anvesha-4410/415006C2E34A1632?sharingId=920428BADFEE2539">Verify
+                  the certificate</a></span></li>
+            <li><i></i><b>Runner-up, Kaushal 4.0</b><span>Idea Presentation Competition, among more than 100
+                teams</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="red" data-t="end">
+      <div class="in">
+        <h2>What’s tangled at your end?</h2>
+        <p class="lede">Describe the slow part. The more you write, the clearer it gets.</p>
+        <label class="vh" for="msg">Your message</label>
+        <textarea id="msg" rows="3" placeholder="Every Monday we copy numbers from one sheet to another…"></textarea>
+        <p class="btns"><a class="btn main" id="mail" href="mailto:annierohatgi13@gmail.com">Write this email</a><button
+            id="copy">Copy the message</button></p>
+        <div class="stage" id="s-end"></div>
+        <div class="foot">
+          <p id="spent"></p>
+          <p><a href="mailto:annierohatgi13@gmail.com">annierohatgi13@gmail.com</a><a
+              href="https://www.linkedin.com/in/anvesha-rohatgi">LinkedIn</a><a
+              href="https://github.com/Anvesha137">GitHub</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="resume" aria-labelledby="r-h">
+    <button class="x" id="resume-close">Close</button>
+    <h2 id="r-h">Anvesha Rohatgi</h2>
+    <p>AI/ML engineer, Indore, India. <a href="mailto:annierohatgi13@gmail.com">annierohatgi13@gmail.com</a>, <a
+        href="https://www.linkedin.com/in/anvesha-rohatgi">LinkedIn</a>, <a
+        href="https://github.com/Anvesha137">GitHub</a></p>
+    <p>AI/ML engineer with hands-on experience building production systems across machine learning, NLP, LLMs and
+      computer vision. I take work end to end, from model development to deployment, alongside cross-functional teams,
+      and focus on cutting the time a process takes.</p>
+    <h3>Experience</h3>
+    <p><b>AI Automation Intern, Nway Technologies Pvt. Ltd.</b>, Indore, February to May 2026</p>
+    <ul>
+      <li>Developed an end-to-end ML pipeline for ERP inventory demand forecasting: REST API integration, features from
+        purchase order and inventory data, Linear Regression and Decision Tree models tuned with GridSearchCV and
+        cross-validation.</li>
+      <li>Automated extraction, preprocessing, model runs and monitoring with Python and n8n, with validation checks,
+        structured logging, performance optimisation and full handover documentation.</li>
+    </ul>
+    <h3>Projects</h3>
+    <ul>
+      <li><b>QuickRevert</b>, February 2026 - Present. Architected the backend on the Meta Webhooks API, with real-time
+        comment triggers, token refresh, retries and idempotency, so no DM is sent twice. Built the workflow engine that
+        matches keywords to personal DMs. Response time went from hours to under 5 seconds. Presented the architecture
+        to non-technical stakeholders, leading to feature approvals and ongoing product direction.</li>
+      <li><b>BatteryLife Predictor</b>, September 2025. Predicts remaining useful life from charge-cycle telemetry.
+        Compared Random Forest, XGBoost and Linear Regression with cross-validation, for an 18% lower RMSE than the
+        baseline. Python, Scikit-learn, XGBoost, Pandas.</li>
+      <li><b>KnowVal</b>, May 2025. Full-stack AI course generator with Clerk sign-in that writes a course outline from
+        one prompt. Planning time cut by an estimated 90%. Next.js, Gemini API, Drizzle ORM.</li>
+      <li><b>Fashion Recommendation System</b>, November 2024. Visual search with ResNet50 and KNN. Top five results in
+        under 3 seconds. Streamlit.</li>
+      <li><b>Traffic AI</b>. Turns junction CCTV into 15-minute turning counts in an Excel survey sheet, with YOLOv8 and
+        ByteTrack.</li>
+    </ul>
+    <h3>Skills</h3>
+    <p>Python, SQL, C++, JavaScript, TypeScript. PyTorch, TensorFlow, Scikit-learn, FastAPI, Streamlit, Next.js. Git,
+      GitHub, n8n, Microsoft Azure. PostgreSQL, MySQL, MongoDB. Feature engineering, regression and classification,
+      LLMs, RAG, agentic AI, automation pipelines.</p>
+    <h3>Education and certificates</h3>
+    <ul>
+      <li>B.Tech, Computer Science and Engineering (AI/ML), Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore, June 2026,
+        CGPA 8.7</li>
+      <li>Microsoft Certified: Azure Data Scientist Associate, 2025</li>
+      <li>Microsoft Certified: Azure AI Fundamentals, 2024</li>
+      <li>Machine Learning Foundation, Infosys Springboard, 2025</li>
+      <li>Runner-up, Kaushal 4.0 Idea Presentation Competition, among more than 100 teams</li>
+    </ul>
+  </dialog>
+  <script src="data.js"></script>
+  <script src="three.min.js"></script>
+  <script src="thread.js"></script>
+  <script src="clothes.js"></script>
+  <script src="worlds.js"></script>
+  <script src="work.js"></script>
+</body>
+
+</html>
